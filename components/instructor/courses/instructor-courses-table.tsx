@@ -177,7 +177,10 @@ function InstructorCourseRow({
           <CourseThumbnail course={course} />
           <div className="min-w-0">
             <p className="font-medium">{course.title}</p>
-            <p className="line-clamp-1 text-sm text-muted-foreground">
+            <p
+              className="max-w-48 truncate text-sm text-muted-foreground lg:max-w-72"
+              title={course.description ?? undefined}
+            >
               {course.description}
             </p>
           </div>

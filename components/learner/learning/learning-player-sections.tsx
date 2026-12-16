@@ -6,6 +6,7 @@ import {
   AlertCircle,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
   ExternalLink,
   FileQuestion,
   Lock,
@@ -17,6 +18,11 @@ import {
 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Empty,
@@ -561,9 +567,18 @@ export function MaterialPanel({ materialUrl }: { materialUrl: string | null }) {
   const isPdf = isPdfUrl(materialUrl);
 
   return (
-    <div className="flex flex-col gap-3">
+    <Collapsible defaultOpen className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="font-semibold">Tài liệu bài học</h3>
+        <h2 className="text-lg font-semibold">
+          <CollapsibleTrigger className="group flex items-center gap-2 rounded-sm text-left focus-visible:outline-2 focus-visible:outline-ring">
+            <BookOpen className="size-5 shrink-0" aria-hidden="true" />
+            Tài liệu bài học
+            <ChevronDown
+              className="size-4 shrink-0 transition-transform group-aria-expanded:rotate-180"
+              aria-hidden="true"
+            />
+          </CollapsibleTrigger>
+        </h2>
         <a
           href={materialUrl}
           target="_blank"
@@ -574,22 +589,24 @@ export function MaterialPanel({ materialUrl }: { materialUrl: string | null }) {
           Mở tài liệu
         </a>
       </div>
-      {isPdf ? (
-        <iframe
-          title="Tài liệu bài học"
-          src={materialUrl}
-          className="h-[520px] w-full rounded-2xl border bg-muted"
-        />
-      ) : (
-        <Alert>
-          <BookOpen aria-hidden="true" />
-          <AlertTitle>Không hỗ trợ xem trước trực tiếp</AlertTitle>
-          <AlertDescription>
-            Định dạng tài liệu này sẽ được mở trong tab mới.
-          </AlertDescription>
-        </Alert>
-      )}
-    </div>
+      <CollapsibleContent>
+        {isPdf ? (
+          <iframe
+            title="Tài liệu bài học"
+            src={materialUrl}
+            className="h-[85svh] min-h-[640px] w-full rounded-2xl border bg-muted"
+          />
+        ) : (
+          <Alert>
+            <BookOpen aria-hidden="true" />
+            <AlertTitle>Không hỗ trợ xem trước trực tiếp</AlertTitle>
+            <AlertDescription>
+              Định dạng tài liệu này sẽ được mở trong tab mới.
+            </AlertDescription>
+          </Alert>
+        )}
+      </CollapsibleContent>
+    </Collapsible>
   );
 }
 
