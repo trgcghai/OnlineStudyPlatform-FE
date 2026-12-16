@@ -111,7 +111,7 @@ export interface AdminPaymentOrderSummary {
   id: string;
   totalAmount: number;
   itemCount: number;
-  items: PaymentOrderItem[];
+  items: Omit<PaymentOrderItem, "id">[];
 }
 
 export interface AdminPaymentTransactionFilters {
@@ -403,12 +403,12 @@ export interface AdminProviderEventDetail extends Omit<
   "paymentTransaction"
 > {
   paymentTransaction: Pick<
-    PaymentTransaction,
+    AdminPaymentTransactionItem,
     | "id"
     | "paymentCode"
     | "status"
     | "orderId"
-    | "orderItems"
+    | "order"
     | "learnerId"
     | "amount"
     | "currency"
